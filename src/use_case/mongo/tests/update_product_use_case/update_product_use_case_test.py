@@ -178,6 +178,7 @@ def test_nothing_to_update_successfully(setup_use_case):
 
     #Assert
     assert response.status_code == 200
+
     assert response.body == expect_response
 
 

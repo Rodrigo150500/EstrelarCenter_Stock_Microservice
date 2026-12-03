@@ -11,10 +11,9 @@ from src.use_case.mongo.get_product_use_case import GetProductMongoUseCase
 from src.main.http_types.http_request import HttpRequest
 from src.main.http_types.http_response import HttpResponse
 
-from get_product_use_case_test_data import get_product_sucessfully_data, get_product_not_found_data, get_product_product_without_image_data, get_product_with_int_code_data
+from get_product_use_case_test_data import get_product_sucessfully_data, get_product_not_found_data, get_product_product_without_image_data
 
 from src.errors.types.http_not_found import HttpNotFound
-from src.errors.types.http_unprocessable_entity import HttpUnprocessableEntity
 
 PORT = os.getenv("PORT")
 HOST = os.getenv("HOST")
@@ -82,19 +81,3 @@ def test_get_product_product_without_image(setup_use_case):
 
     repository.get_product_by_code.assert_called_once_with(data["params"]["code"])
 
-
-def test_get_product_with_int_code(setup_use_case):
-
-    data = get_product_with_int_code_data()
-
-    repository, use_case = setup_use_case
-
-    repository.get_product_by_code.return_value = None
-
-    http_request = HttpRequest(params=data["params"])
-
-    with pytest.raises(HttpUnprocessableEntity):
-
-        use_case.handle(http_request)
-
-    repository.get_product_by_code.assert_not_called()

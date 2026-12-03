@@ -144,9 +144,9 @@ def test_insert_product_successfully(setup_use_case):
 
     assert response.body == expect_response
     assert response.status_code == 201
-    
+
     repository.insert_product.assert_called_once()
-    product_entity.create.assert_called_once_with(data_product)
+    product_entity.create.assert_called_once_with(data_product, False)
 
 
 def test_product_with_warehouse_successfully(setup_use_case):
@@ -171,7 +171,7 @@ def test_product_with_warehouse_successfully(setup_use_case):
     assert response.status_code == 201
     
     repository.insert_product.assert_called_once()
-    product_entity.create.assert_called_once_with(data_product)
+    product_entity.create.assert_called_once_with(data_product, False)
 
 
 def test_insert_product_that_already_exists(setup_use_case):

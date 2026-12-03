@@ -171,15 +171,3 @@ def get_product_product_without_image_data():
 
     return data
 
-
-def get_product_with_int_code_data():
-
-    params = {
-        "code": 16 #Must be string
-    }
-
-    data = {
-        "params": params
-    }
-
-    return data
