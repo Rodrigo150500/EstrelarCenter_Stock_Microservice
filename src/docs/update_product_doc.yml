@@ -16,15 +16,11 @@ parameters:
 
   - name: body
     in: body
-    required: true
+    required: false
     schema:
       type: object
       properties:
         description:
-          type: string
-        stock:
-          type: integer
-        image:
           type: string
         brand:
           type: string
@@ -32,12 +28,29 @@ parameters:
           type: string
         location:
           type: list
+        image:
+          type: string
         measure:
           type: string
-        keepBuying:
-          type: boolean
         quantity_change:
           type: integer
+        stock:
+          type: integer
+        keepBuying:
+          type: boolean
+
+        warehouse:
+          type: object
+          properties:
+            quantity_change: 
+              type: integer
+            stock:
+              type: integer
+            measure:
+              type: string
+            location:
+              type: list
+
       example:
         description: chocolate kiti-cat 50g
         stock: 25
@@ -48,6 +61,11 @@ parameters:
         measure: Unidade
         keepBuying: true
         quantity_change: -9
+        warehouse:
+          quantity_change: 10
+          stock: 10
+          measure: Unidade
+          location: [P01]
 
     
 responses:

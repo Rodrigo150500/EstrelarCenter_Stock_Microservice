@@ -12,22 +12,40 @@ parameters:
           type: string
         description:
           type: string
-        stock: 
-          type: integer
-        image:
-          type: string
         brand:
           type: string
         reference:
           type: string
         location:
           type: list
+        image:
+          type: string
         measure:
           type: string
-        keepBuying:
-          type: boolean
         quantity_change:
           type: integer
+        stock: 
+          type: integer
+        keepBuying:
+          type: boolean
+          
+        warehouse:
+          type: object
+          properties:
+            quantity_change:
+              type: integer
+            stock:
+              type: integer
+            measure: 
+              type: string
+            location:
+              type: list
+          
+          required:
+            - stock
+            - measure
+            - quantity_change
+
       example:
         code: "10"
         description: Kiti-cat Menta
@@ -39,6 +57,12 @@ parameters:
         measure: Unidade
         keepBuying: true
         quantity_change: 10
+        warehouse:
+          quantity_change: 10
+          stock: 10
+          measure: Unidade
+          location: [P01]
+
       required:
         - code
         - description
@@ -47,6 +71,7 @@ parameters:
         - measure
         - keepBuying
         - quantity_change
+
       
 responses:
   201:

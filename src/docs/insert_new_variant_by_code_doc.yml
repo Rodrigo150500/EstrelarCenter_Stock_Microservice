@@ -16,22 +16,34 @@ parameters:
       properties:
         description:
           type: string
-        stock:
-          type: integer
-        image:
-          type: string
         brand:
           type: string
         reference:
           type: string
         location:
           type: list
+        image:
+          type: string
         measure:
           type: string
-        keepBuying:
-          type: boolean
         quantity_change:
           type: integer
+        stock:
+          type: integer
+        keepBuying:
+          type: boolean
+        warehouse:
+          type: object
+          properties:
+            quantity_change:
+              type: integer
+            stock:
+              type: integer
+            measure:
+              type: string
+            location:
+              type: list
+        
       example:
         description: Kiti-cat uva
         stock: 10
@@ -42,6 +54,12 @@ parameters:
         measure: Unidade
         keepBuying: true
         quantity_change: -5
+        warehouse:
+          stock: 10
+          quantity_change: 10
+          measure: Unidade
+          location: ["CX10"]
+
       required:
         - description
         - stock
@@ -91,6 +109,23 @@ responses:
                   type: string
                 stock:
                   type: integer    
+                last_change:
+                  type: string
+                warehouse:
+                  type: object
+                  properties:
+                    last_change: 
+                      type: string
+                    quantity_change: 
+                      type: integer
+                    stock:
+                      type: integer
+                    measure:
+                      type: string
+                    location:
+                      type: array
+                      items:
+                        type: string
   404:
     description: Product not found
     schema:
