@@ -24,45 +24,47 @@ responses:
               type: integer
               example: 1
             attributes:
-              type: object
-              properties:
-                _id: 
-                  type: string
-                brand:
-                  type: string
-                description:
-                  type: string
-                keepBuying:
-                  type: boolean
-                last_change: 
-                  type: string
-                location:
-                  type: array
-                  items:
+              type: array
+              items:
+                type: object
+                properties:
+                  _id:
                     type: string
-                measure:
-                  type: string
-                quantity_change:
-                  type: integer
-                reference:
-                  type: string
-                stock:
-                  type: integer
-                warehouse:
-                  type: object
-                  properties:
-                    last_change: 
+                  brand:
+                    type: string
+                  description:
+                    type: string
+                  keepBuying:
+                    type: boolean
+                  last_change:
+                    type: string
+                  location:
+                    type: array
+                    items:
                       type: string
-                    location:
-                      type: array
-                      items:
+                  measure:
+                    type: string
+                  quantity_change:
+                    type: integer
+                  reference:
+                    type: string
+                  stock:
+                    type: integer
+                  warehouse:
+                    type: object
+                    properties:
+                      last_change:
+                        type: string
+                      location:
+                        type: array
+                        items:
                           type: string
-                    measure:
-                      type: integer
-                    quantity_change:
-                      type: integer
-                    stock:
-                      type: integer
+                      measure:
+                        type: string
+                      quantity_change:
+                        type: integer
+                      stock:
+                        type: integer
 
   404:
     description: Product not found
