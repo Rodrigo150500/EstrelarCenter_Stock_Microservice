@@ -113,6 +113,21 @@ responses:
                   type: string
                 stock:
                   type: integer
+                warehouse:
+                  type: object
+                  properties:
+                    last_change: 
+                      type: string
+                    quantity_change: 
+                      type: integer
+                    stock:
+                      type: integer
+                    measure:
+                      type: string
+                    location:
+                      type: array
+                      items:
+                        type: string
                   
   409:
     description: Conflict
